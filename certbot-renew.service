@@ -1,0 +1,12 @@
+[Unit]
+Description=Certbot Renew Service
+After=network-online.target
+Documentation=Creator: FERZPEDIA
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/certbot renew --quiet --agree-tos
+ExecStartPost=/bin/systemctl reload nginx.service
+
+[Install]
+WantedBy=multi-user.target
